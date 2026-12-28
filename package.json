@@ -31,8 +31,8 @@
     "next": "16.5.3",
     "pdf-to-png-converter": "^4.1.1",
     "pg": "8.23.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-qr-code": "^2.2.0",
     "sharp": "^0.35.3",
     "tsx": "4.23.15"
