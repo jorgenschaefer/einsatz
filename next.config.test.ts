@@ -26,6 +26,12 @@ describe("security headers from next.config.ts", () => {
   });
 });
 
+describe("agent instructions from next.config.ts", () => {
+  it("lets no Next.js upgrade reminder stop a build or a dev server", () => {
+    expect(nextConfig.experimental?.agentUpgrade).toBe(false);
+  });
+});
+
 describe("request body limits from next.config.ts", () => {
   it("leaves server actions at Next's 1 MB and lets the proxy buffer at most 1 MB", () => {
     expect(

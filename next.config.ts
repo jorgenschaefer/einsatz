@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
     "pdfjs-dist",
   ],
   experimental: {
+    // Sonst hält Next.js bei neuen Sicherheitslücken `next dev` und `next build`
+    // an, wenn ein Coding-Agent sie startet, und schreibt Anweisungen dazu in
+    // AGENTS.md. Upgrades laufen hier als eigene Aufgabe.
+    agentUpgrade: false,
     // Der Proxy (src/proxy.ts) läuft nur für Seitenaufrufe; einen Body tragen
     // dort höchstens Formulare vor der Hydrierung. Mehr als 1 MB puffert er
     // nicht. Uploads gehen an Route Handler, die selbst begrenzen.
