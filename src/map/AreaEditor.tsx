@@ -86,6 +86,7 @@ export function AreaEditor({
         min={0}
         max={1}
         step={0.1}
+        largeStep={0.1}
         decimalScale={2}
       />
       {initialRadius !== undefined && (
@@ -93,6 +94,7 @@ export function AreaEditor({
           label="Radius"
           value={radius}
           onChange={setRadius}
+          largeStep={1}
           decimalSeparator=","
           suffix=" m"
         />

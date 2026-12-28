@@ -189,7 +189,7 @@ export function LageansichtShell({
       <AppShell.Main>
         <Box
           h={
-            "calc(100dvh - var(--app-shell-header-offset, 0rem) - var(--app-shell-footer-offset, 0rem))"
+            "calc(100dvh - var(--app-shell-header-offset, 0rem) - var(--app-shell-footer-space, 0rem))"
           }
         >
           {children}

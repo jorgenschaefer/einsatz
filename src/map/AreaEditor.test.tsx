@@ -53,6 +53,18 @@ describe("AreaEditor", () => {
     expect(screen.queryByLabelText(/Radius/)).not.toBeInTheDocument();
   });
 
+  it("steps Deckkraft and Radius by one step with Shift+Arrow too", async () => {
+    setup({ radius: 250 });
+    const opacity = screen.getByLabelText(/Deckkraft/);
+    const radius = screen.getByLabelText(/Radius/);
+
+    await userEvent.type(opacity, "{Shift>}{ArrowUp}{/Shift}");
+    await userEvent.type(radius, "{Shift>}{ArrowUp}{/Shift}");
+
+    expect(opacity).toHaveValue("0.5");
+    expect(radius).toHaveValue("251 m");
+  });
+
   it("passes a changed radius", async () => {
     const { props } = setup({ radius: 463.27 });
     const radius = screen.getByLabelText(/Radius/);
