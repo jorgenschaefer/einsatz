@@ -77,7 +77,7 @@ describe("AreasPanel", () => {
 
     expect(row("Deich")).toHaveTextContent("Kreis");
     expect(row("Deich").querySelector("[style*=background]")).toHaveStyle({
-      background: "#e2001a",
+      backgroundColor: "#e2001a",
     });
     expect(row("Bereich")).toHaveTextContent("Linie");
   });
