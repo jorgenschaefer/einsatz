@@ -17,7 +17,7 @@
     "db:seed": "node --env-file-if-exists=.env --import tsx src/server/auth/seed-cli.ts"
   },
   "dependencies": {
-    "@geoman-io/leaflet-geoman-free": "2.20.2",
+    "@geoman-io/leaflet-geoman-free": "2.20.9",
     "@mantine/core": "9.9.2",
     "@mantine/hooks": "9.9.2",
     "@mantine/notifications": "9.9.2",
