@@ -27,8 +27,7 @@ export type SendAs = (
 
 /** What a route answers: a redirect, or a status with an optional `{ error }`. */
 export type RouteAnswer =
-  | { redirectTo: string }
-  | { status: number; error?: string };
+  { redirectTo: string } | { status: number; error?: string };
 
 /**
  * How a route refuses an anonymous caller: off to `/login`, or 401 where a
