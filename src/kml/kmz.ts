@@ -121,16 +121,17 @@ export function extractKml(
   let entries: Record<string, Uint8Array>;
   try {
     // Entpackte Gesamtgröße vor der Dekompression deckeln (Zip-Bombe): der
-    // filter summiert die im ZIP-Verzeichnis deklarierte Größe je Eintrag und
-    // bricht ab, bevor ein ehrlich groß deklariertes Archiv entpackt wird. Eine
-    // zu klein deklarierte Größe unterläuft das nicht: fflate entpackt in einen
-    // fest auf diese Größe dimensionierten Puffer und verwirft Überlauf (Inhalt
-    // wird abgeschnitten, kein Fehler) – der Speicher bleibt so in jedem Fall
-    // begrenzt. Der catch unten deckt nur echte, kaputte DEFLATE-Ströme ab.
+    // filter summiert die Größen aus dem ZIP-Verzeichnis und bricht ab, bevor
+    // ein zu großes Archiv entpackt wird. Eine zu klein deklarierte Größe
+    // unterläuft das nicht: Komprimierte Einträge entpackt fflate in einen fest
+    // auf originalSize dimensionierten Puffer und verwirft Überlauf (Inhalt wird
+    // abgeschnitten, kein Fehler). Unkomprimierte kopiert es dagegen mit `size`
+    // Bytes und beachtet originalSize nicht – daher zählt die größere Angabe.
+    // Der catch unten deckt nur echte, kaputte DEFLATE-Ströme ab.
     let total = 0;
     entries = unzipSync(bytes, {
-      filter: ({ originalSize }) => {
-        total += originalSize;
+      filter: ({ size, originalSize }) => {
+        total += Math.max(size, originalSize);
         if (total > maxBytes) {
           throw new ValidationError("Das entpackte KMZ-Archiv ist zu groß.");
         }

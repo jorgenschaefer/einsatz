@@ -71,6 +71,15 @@ describe("extractKml", () => {
     expect(() => extractKml(kmz, 10)).toThrow(ValidationError);
   });
 
+  it("rejects a KMZ whose uncompressed entry declares too small a size", () => {
+    const kmz = zipSync({ "doc.kml": strToU8("x".repeat(100)) }, { level: 0 });
+    const view = new DataView(kmz.buffer, kmz.byteOffset, kmz.byteLength);
+    const directory = view.getUint32(kmz.length - 6, true);
+    view.setUint32(directory + 24, 0, true);
+
+    expect(() => extractKml(kmz, 10)).toThrow(ValidationError);
+  });
+
   it("extracts a KMZ that stays within the cap", () => {
     const kmz = zipSync({ "doc.kml": strToU8(KML) });
     expect(extractKml(kmz, MAX_KML_BYTES)).toBe(KML);
